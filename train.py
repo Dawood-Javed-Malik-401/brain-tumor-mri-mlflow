@@ -119,7 +119,7 @@ def fit_model(
 ) -> tuple[nn.Module, dict[str, list[float]], float]:
     """Train a PyTorch model, track best validation checkpoint, and optionally prune via Optuna."""
     model = model.to(device)
-    criterion = nn.CrossEntropyLoss()
+    criterion = nn.CrossEntropyLoss(label_smoothing=0.05)
     params = [p for p in model.parameters() if p.requires_grad]
 
     if optimizer_name == "SGD":
@@ -188,6 +188,8 @@ def bundle_artifacts(zip_name: str = "artifacts.zip") -> Path:
         Path("web/metrics.json"),
         Path("web/assets"),
         Path("web/samples"),
+        Path("src/model.py"),
+        Path("train.py"),
     ]
     zip_path = Path(zip_name)
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
@@ -308,11 +310,11 @@ def main() -> None:
     trial_records: list[dict[str, Any]] = []
 
     def objective(trial: optuna.Trial) -> float:
-        lr = trial.suggest_float("lr", 1e-4, 3e-3, log=True)
+        lr = trial.suggest_float("lr", 1e-4, 1e-3, log=True)
         weight_decay = trial.suggest_float("weight_decay", 1e-5, 1e-2, log=True)
         dropout = trial.suggest_float("dropout", 0.1, 0.5)
-        optimizer_name = trial.suggest_categorical("optimizer", ["AdamW", "SGD"])
-        unfreeze_layer4 = trial.suggest_categorical("unfreeze_layer4", [True, False])
+        optimizer_name = trial.suggest_categorical("optimizer", ["AdamW"])
+        unfreeze_layer4 = trial.suggest_categorical("unfreeze_layer4", [True])
 
         model = build_resnet18(
             num_classes=len(class_names),

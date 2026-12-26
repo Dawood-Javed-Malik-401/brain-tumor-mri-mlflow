@@ -102,8 +102,9 @@ def build_resnet18(
 
     # Optionally unfreeze final residual stage for domain adaptation to MRI scans
     if unfreeze_layer4:
-        for param in model.layer4.parameters():
-            param.requires_grad = True
+        for layer in (model.layer3, model.layer4):
+            for param in layer.parameters():
+                param.requires_grad = True
 
     in_features = model.fc.in_features
     model.fc = nn.Sequential(
