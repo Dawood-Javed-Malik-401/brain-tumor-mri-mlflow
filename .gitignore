@@ -1,0 +1,19 @@
+# Python / Virtualenvs
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Raw downloaded dataset (re-downloaded automatically by train.py)
+data/
+
+# Archive bundle created on Colab
+artifacts.zip
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

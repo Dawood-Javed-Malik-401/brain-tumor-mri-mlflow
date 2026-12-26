@@ -1,0 +1,5 @@
+{
+  "trained": false,
+  "dataset": "Masoud Nickparvar Brain Tumor MRI (7,200 scans, 4 classes)",
+  "note": "Automatically populated by train.py after Colab GPU training."
+}
