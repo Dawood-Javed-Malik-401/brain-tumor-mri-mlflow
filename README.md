@@ -93,3 +93,5 @@ Then go to [vercel.com/new](https://vercel.com/new), import `brain-tumor-mri-mlf
 4. **Runs visible in MLflow UI:** Baseline, all Optuna trials, and final best model runs logged in `mlflow.db`.
 5. **Final model logged in MLflow:** Logged via `mlflow.pytorch.log_model(..., input_example=np.zeros((1, 3, 224, 224), dtype=np.float32))`.
 All steps done completely
+
+#
