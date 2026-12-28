@@ -1,6 +1,6 @@
 # NeuroScan AI — Brain Tumor MRI Classification (PyTorch + Optuna + MLflow + Vercel)
 
-Author: Muhammad Abdullah Hanif, Dawood Javed Malik , Hafiz Muhammad Ahmad , Abdullah Malik
+Author: Muhammad Abdullah Hanif, Dawood Javed Malik , Hafiz Muhammad Ahmad , Abdullah Malik.
 Registration Numbers: 2025-AI-421, 2025-AI-401, 2025-AI-392 , 2025-AI-397
 
 
