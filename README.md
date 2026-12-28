@@ -1,6 +1,9 @@
 # NeuroScan AI — Brain Tumor MRI Classification (PyTorch + Optuna + MLflow + Vercel)
+
 Author: Muhammad Abdullah Hanif, Dawood Javed Malik , Hafiz Muhammad Ahmad , Abdullah Malik
-Registration Numbers: 2025-AI-421, 2025-AI-401, 2025-AI-392 , 2025-AI-397 Course: Programming for AI
+Registration Numbers: 2025-AI-421, 2025-AI-401, 2025-AI-392 , 2025-AI-397
+
+
 **PFA Course — Project 3: PyTorch + MLflow**  
 Classifies human brain MRI scans into 4 clinically distinct categories (**Glioma**, **Meningioma**, **Pituitary Tumor**, and **No Tumor**) using a **SimpleCNN baseline** compared against an **Optuna-tuned ResNet18** transfer learning model, with full experiment tracking in **MLflow 3.x** and a clean dual-mode web UI (in-browser ONNX on **Vercel** + offline PyTorch CPU for the **live viva**).
 
